@@ -154,7 +154,22 @@ The files in `assets/img/clients/` are transparent WebP logos recolored to dark 
 
 ## Deploy
 
-### GitHub Pages (matches the current portfolio URL)
+### Current preview — GitHub Pages, no custom domain
+
+- **Live:** <https://tasinmid.github.io/portfolio-v2/>
+- **Repo:** <https://github.com/tasinmid/portfolio-v2>
+- The `CNAME` file is intentionally **not** committed here, so Pages stays on the github.io URL.
+- Canonical, Open Graph, sitemap, and robots URLs point at the preview for now.
+- The old portfolio and `portfolio.tasinmid.com` remain untouched in `tasinmid/portfolio`.
+
+When it's time to switch to the custom domain:
+
+1. Add `portfolio.tasinmid.com` in the repo's **Settings → Pages** (this commits a `CNAME`).
+2. Point the `portfolio` DNS record at GitHub Pages.
+3. Change canonical, `og:url`, `og:image`, `twitter:image`, sitemap, and robots back to `https://portfolio.tasinmid.com/`.
+4. Regenerate the résumé PDF if its contact line changes.
+
+### Custom domain (the eventual setup)
 
 1. Create a repo (or use the existing `portfolio.tasinmid.com` Pages repo) and copy this folder into it.
 2. Push to the default branch.
