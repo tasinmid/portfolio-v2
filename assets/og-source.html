@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex" />
+<title>OG card</title>
+<style>
+  @font-face {
+    font-family: "Space Grotesk";
+    src: url("fonts/space-grotesk-variable.woff2") format("woff2");
+    font-weight: 300 700;
+  }
+  @font-face {
+    font-family: "Instrument Serif";
+    src: url("fonts/instrument-serif-400-italic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    src: url("fonts/jetbrains-mono-variable.woff2") format("woff2");
+    font-weight: 100 800;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: #f6f3ea;
+    color: #15160f;
+    font-family: "Space Grotesk", sans-serif;
+    position: relative;
+    padding: 44px 58px 34px;
+    display: flex;
+    flex-direction: column;
+  }
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(21,22,15,.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(21,22,15,.055) 1px, transparent 1px);
+    background-size: 72px 72px;
+    -webkit-mask-image: radial-gradient(80% 90% at 34% 44%, #000 8%, transparent 82%);
+    mask-image: radial-gradient(80% 90% at 34% 44%, #000 8%, transparent 82%);
+  }
+  .glow {
+    position: absolute;
+    width: 760px;
+    height: 760px;
+    right: -200px;
+    top: -320px;
+    background: radial-gradient(circle, rgba(37,71,244,.14), transparent 65%);
+  }
+  .top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(21,22,15,.16);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand svg { width: 30px; height: 30px; color: #15160f; }
+  .brand b { font-size: 24px; font-weight: 600; letter-spacing: -.045em; line-height: 1; }
+  .brand b i { font-style: normal; color: #2547f4; }
+  .brand span {
+    margin-left: 6px;
+    padding-left: 14px;
+    border-left: 1px solid rgba(21,22,15,.18);
+    font: 500 9px/1.4 "JetBrains Mono", monospace;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #66685a;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border: 1px solid rgba(21,22,15,.22);
+    border-radius: 2px;
+    background: rgba(251,249,242,.65);
+    font: 500 9px/1 "JetBrains Mono", monospace;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #34362b;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2f9e57;
+    box-shadow: 0 0 0 4px rgba(47,158,87,.14);
+  }
+  .main {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    padding: 18px 0 14px;
+  }
+  .copy { max-width: 700px; }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font: 500 9.5px/1 "JetBrains Mono", monospace;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #66685a;
+    margin-bottom: 18px;
+  }
+  .eyebrow i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2547f4;
+  }
+  h1 {
+    font-size: 84px;
+    line-height: .95;
+    letter-spacing: -.055em;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  h1 em {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    color: #2547f4;
+    letter-spacing: -.015em;
+  }
+  .lede {
+    max-width: 520px;
+    margin-top: 22px;
+    font-size: 18px;
+    line-height: 1.5;
+    color: #34362b;
+  }
+  .portrait {
+    position: relative;
+    flex: none;
+    width: 318px;
+    padding: 9px;
+    background: #fbf9f2;
+    border: 1px solid rgba(21,22,15,.3);
+    box-shadow: 0 26px 60px -36px rgba(21,22,15,.55);
+  }
+  .portrait::before {
+    content: "";
+    position: absolute;
+    inset: 14px -13px -13px 14px;
+    z-index: -1;
+    border: 1px solid rgba(21,22,15,.26);
+  }
+  .portrait::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+    right: 24px;
+    width: 9px;
+    height: 9px;
+    background: #2547f4;
+  }
+  .portrait img {
+    display: block;
+    width: 100%;
+    height: 344px;
+    object-fit: cover;
+    object-position: 50% 24%;
+    filter: saturate(.94) contrast(1.015);
+  }
+  .portrait span {
+    position: absolute;
+    top: -13px;
+    left: 20px;
+    padding: 6px 8px;
+    background: #15160f;
+    color: #f6f3ea;
+    font: 500 8px/1 "JetBrains Mono", monospace;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .bottom {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(21,22,15,.16);
+  }
+  .who { display: flex; align-items: baseline; gap: 12px; }
+  .who .name { font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
+  .who .role {
+    font: 500 8.5px/1.4 "JetBrains Mono", monospace;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #66685a;
+  }
+  .url {
+    font: 500 10px/1 "JetBrains Mono", monospace;
+    letter-spacing: .1em;
+    color: #66685a;
+  }
+  .url b { color: #2547f4; font-weight: 500; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="glow"></div>
+
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 28 28" fill="none"><circle cx="6" cy="20" r="2.4" fill="currentColor"/><circle cx="14" cy="8" r="2.4" fill="currentColor"/><circle cx="23" cy="17" r="2.4" fill="currentColor"/><path d="M7.7 18.1 12.4 10m3 0.3 5.6 5.4M8.3 20.2l12.3-2.1" stroke="currentColor" stroke-width="1.2" opacity=".55"/></svg>
+      <b>tahmid<i>.</i></b>
+      <span>Freelance product developer</span>
+    </div>
+    <span class="pill"><i class="dot"></i>Available for work</span>
+  </header>
+
+  <main class="main">
+    <div class="copy">
+      <p class="eyebrow"><i></i>Dhaka, GMT+6 · Remote-first</p>
+      <h1>Messy work in.<br /><em>Products out.</em></h1>
+      <p class="lede">Web apps, internal tools, and AI-powered features — owned end to end, from first sketch to handoff.</p>
+    </div>
+
+    <figure class="portrait">
+      <span>Dhaka · 2026</span>
+      <img src="img/tahmid.jpeg" alt="" width="912" height="1177" />
+    </figure>
+  </main>
+
+  <footer class="bottom">
+    <div class="who">
+      <span class="name">Tahmid Hasan</span>
+      <span class="role">Freelance product &amp; AI developer</span>
+    </div>
+    <div class="url"><b>portfolio.tasinmid.com</b></div>
+  </footer>
+</body>
+</html>

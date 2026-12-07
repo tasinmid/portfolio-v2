@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Résumé — Tahmid Hasan · Freelance Product & AI Developer</title>
+  <meta name="theme-color" content="#f6f3ea" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <style>
+    @font-face {
+      font-family: "Space Grotesk";
+      src: url("assets/fonts/space-grotesk-variable.woff2") format("woff2");
+      font-weight: 300 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/jetbrains-mono-variable.woff2") format("woff2");
+      font-weight: 100 800;
+      font-display: swap;
+    }
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    :root {
+      --ink: #15160f;
+      --muted: #626456;
+      --line: #ddd7c7;
+      --accent: #2547f4;
+      --paper: #fbf9f2;
+    }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body {
+      margin: 0;
+      background: #e8e4d7;
+      color: var(--ink);
+      font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+      font-size: 10px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 15mm 16mm 9mm;
+      background: var(--paper);
+      position: relative;
+    }
+    .page::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--ink);
+    }
+    .page::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 15mm;
+      width: 34mm; height: 4px;
+      background: var(--accent);
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--ink);
+    }
+    .name {
+      font-size: 38px;
+      line-height: 1;
+      letter-spacing: -0.045em;
+      font-weight: 600;
+      margin: 3px 0 7px;
+    }
+    .role {
+      font: 500 10px/1.3 "JetBrains Mono", monospace;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .contact {
+      text-align: right;
+      font: 400 8px/1.7 "JetBrains Mono", monospace;
+      color: var(--muted);
+      padding-top: 2px;
+      flex: none;
+    }
+    .contact a { color: var(--ink); }
+    .contact .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 3px;
+      padding: 3px 7px;
+      border: 1px solid #b9d6c3;
+      border-radius: 2px;
+      color: #2c5a3c;
+      font-size: 7px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+    .status i {
+      width: 4px; height: 4px; border-radius: 50%; background: #2f9e57;
+    }
+
+    section { margin-top: 14px; }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .sec-head span {
+      font: 600 7.5px/1 "JetBrains Mono", monospace;
+      color: #2547f4;
+      letter-spacing: 0.08em;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font: 500 8.5px/1 "JetBrains Mono", monospace;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #4c5345;
+    }
+    .sec-head::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .summary {
+      font-size: 11.6px;
+      line-height: 1.6;
+      max-width: 180mm;
+      color: #2a2e25;
+    }
+    .summary strong { font-weight: 600; color: var(--ink); }
+
+    .cap-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      margin-top: 2px;
+    }
+    .cap {
+      padding: 7px 9px 8px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: #f6f5ed;
+    }
+    .cap h3 {
+      margin: 0 0 2px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+    }
+    .cap h3 span {
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      margin-right: 5px;
+      border-radius: 50%;
+      background: #2547f4;
+      vertical-align: 1px;
+    }
+    .cap p {
+      margin: 0;
+      font-size: 8.6px;
+      line-height: 1.48;
+      color: #4d5346;
+    }
+
+    .row { display: flex; justify-content: space-between; gap: 16px; }
+    .item + .item { margin-top: 10px; padding-top: 10px; border-top: 1px dotted var(--line); }
+    .item-title {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+    .item-title span { font-weight: 400; color: var(--muted); }
+    .item-meta {
+      flex: none;
+      font: 400 7.5px/1.6 "JetBrains Mono", monospace;
+      color: #707765;
+      text-align: right;
+      padding-top: 1px;
+      white-space: nowrap;
+    }
+    .item p {
+      margin: 3px 0 0;
+      font-size: 9.2px;
+      line-height: 1.5;
+      color: #3f4539;
+      max-width: 172mm;
+    }
+    .item p strong { font-weight: 600; color: var(--ink); }
+    .item ul {
+      margin: 3px 0 0;
+      padding: 0;
+      list-style: none;
+      max-width: 174mm;
+    }
+    .item li {
+      position: relative;
+      padding-left: 10px;
+      font-size: 9.2px;
+      line-height: 1.48;
+      color: #3f4539;
+    }
+    .item li + li { margin-top: 1.5px; }
+    .item li::before {
+      content: "·";
+      position: absolute;
+      left: 0;
+      top: -1px;
+      color: #2547f4;
+      font-weight: 700;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 16px;
+    }
+    .project {
+      border-left: 2px solid #ccd5f8;
+      padding-left: 8px;
+    }
+    .project h3 {
+      margin: 0;
+      font-size: 9.6px;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+    }
+    .project h3 span {
+      font: 400 6.8px/1.4 "JetBrains Mono", monospace;
+      color: #4258c9;
+      margin-left: 4px;
+    }
+    .project p {
+      margin: 2px 0 0;
+      font-size: 9.2px;
+      line-height: 1.46;
+      color: #4b5144;
+    }
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px 16px;
+    }
+    .pattern {
+      position: relative;
+      padding-left: 11px;
+      font-size: 9.2px;
+      line-height: 1.5;
+      color: #414738;
+    }
+    .pattern::before {
+      content: "↳";
+      position: absolute;
+      left: 0;
+      color: #2547f4;
+      font-weight: 600;
+    }
+    .pattern strong { font-weight: 600; color: var(--ink); }
+
+    .skills {
+      display: grid;
+      grid-template-columns: 30mm 1fr;
+      gap: 3px 8px;
+      font-size: 8.9px;
+      line-height: 1.52;
+    }
+    .skills dt {
+      font: 500 7.5px/1.7 "JetBrains Mono", monospace;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #5d5f52;
+    }
+    .skills dd {
+      margin: 0;
+      color: #343a2e;
+    }
+
+    .lead {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 7px;
+      font-size: 8.9px;
+      color: #3f4539;
+    }
+    .lead span {
+      padding: 2px 6px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: #f4f3eb;
+    }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 12px;
+      padding-top: 6px;
+      border-top: 1px solid var(--ink);
+      font: 400 7px/1.5 "JetBrains Mono", monospace;
+      color: #737a68;
+      letter-spacing: 0.04em;
+    }
+
+    .download {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      padding: 11px 18px;
+      background: var(--ink);
+      color: var(--paper);
+      border: 0;
+      border-radius: 2px;
+      font: 500 10px/1 "JetBrains Mono", monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+    .download:hover { background: var(--cobalt); }
+
+    @media print {
+      body { background: #fff; }
+      .page { margin: 0; box-shadow: none; }
+      .download { display: none; }
+    }
+    @media screen and (max-width: 840px) {
+      .page { width: 100%; min-height: 0; padding: 22px 20px 40px; }
+      .page::after { left: 20px; }
+      .top { flex-direction: column; gap: 10px; }
+      .contact { text-align: left; }
+      .cap-grid { grid-template-columns: 1fr; }
+      .project-grid { grid-template-columns: 1fr; }
+      .skills { grid-template-columns: 1fr; gap: 6px; }
+      .row { flex-direction: column; gap: 2px; }
+      .item-meta { text-align: left; }
+      .download {
+        position: static;
+        display: flex;
+        width: max-content;
+        margin: 18px 0 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="top">
+      <div>
+        <h1 class="name">Tahmid Hasan</h1>
+        <p class="role">Freelance Product &amp; AI Developer</p>
+      </div>
+      <div class="contact">
+        <div>Dhaka, Bangladesh · GMT+6</div>
+        <div><a href="mailto:tasinmid@gmail.com">tasinmid@gmail.com</a> · <a href="tel:+8801774087180">+880 1774-087180</a></div>
+        <div><a href="https://portfolio.tasinmid.com">portfolio.tasinmid.com</a> · <a href="https://github.com/tasinmid/">github.com/tasinmid</a></div>
+        <div><a href="https://www.linkedin.com/in/tasinmid/">linkedin.com/in/tasinmid</a></div>
+        <span class="status"><i></i>Open to remote roles &amp; contract work</span>
+      </div>
+    </header>
+
+    <section>
+      <p class="summary">
+        <strong>Messy work in. Products out.</strong> I design and build full-stack web apps, internal
+        tools, and AI-powered features — then stay for permissions, edge cases, deployment, and docs.
+        Recent builds include <strong>Prism</strong>, a self-hosted company workspace with a
+        permission-scoped AI assistant; <strong>Thoryn Browser</strong>, a desktop AI co-pilot with a
+        local MCP server; and <strong>VidTrack</strong>, encrypted video sharing with viewer analytics.
+        I work end-to-end — data model, API, UI, release, and documentation. Remote-first, based in GMT+6.
+      </p>
+    </section>
+
+    <section>
+      <div class="sec-head"><span>01</span><h2>Capabilities</h2></div>
+      <div class="cap-grid">
+        <div class="cap">
+          <h3><span></span>Product builds</h3>
+          <p>Full-stack web apps, client portals, dashboards, auth, role-based permissions, and PostgreSQL data models.</p>
+        </div>
+        <div class="cap">
+          <h3><span></span>AI features</h3>
+          <p>Tool-using assistants with memory, MCP tools, approval gates, and prompt caching — built for real permissions.</p>
+        </div>
+        <div class="cap">
+          <h3><span></span>Automation &amp; integrations</h3>
+          <p>Webhooks, schedules, CRM sync, messaging, and PDF or document pipelines with retries and clear logs.</p>
+        </div>
+        <div class="cap">
+          <h3><span></span>Desktop &amp; browser</h3>
+          <p>Electron apps and local MCP servers that operate the browser with scoped permissions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span>02</span><h2>Selected Work</h2></div>
+      <div class="project-grid">
+        <article class="project">
+          <h3>Prism <span>· full-stack + AI</span></h3>
+          <p>Self-hosted workspace for projects, pages, clients, invoices, documents, and finance. Built the Node/Express + PostgreSQL API, React interface, 69 permission-scoped AI tools, MCP server, e-signature proposals, OCR, and Telegram automations.</p>
+        </article>
+        <article class="project">
+          <h3>Thoryn Browser <span>· desktop AI</span></h3>
+          <p>Cross-platform Electron browser with a local AI co-pilot and an MCP server exposing 56 browser tools. It can open tabs, read pages, fill forms, and run multi-step workflows on-device.</p>
+        </article>
+        <article class="project">
+          <h3>VidTrack <span>· open source</span></h3>
+          <p>Self-hosted video sharing with AES-128 encrypted HLS, per-viewer heatmaps, live watch analytics, Telegram alerts, and Docker/Caddy deployment.</p>
+        </article>
+        <article class="project">
+          <h3>Retain <span>· freelance business build</span></h3>
+          <p>Helped take a customer-retention agency to market: positioning, marketing site, and the AI workflows behind the offer.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span>03</span><h2>Experience</h2></div>
+      <div class="item">
+        <div class="row">
+          <h3 class="item-title">Freelance Product Developer <span>— Independent</span></h3>
+          <span class="item-meta">Ongoing · Remote</span>
+        </div>
+        <ul>
+          <li>Ship full-stack apps, internal tools, client portals, and AI features for agencies, founders, and small teams.</li>
+          <li>Own the whole build: scope, data model, API, UI, deployment, and technical documentation.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="row">
+          <h3 class="item-title">Product &amp; AI Engineering <span>— Prism · Thoryn · VidTrack</span></h3>
+          <span class="item-meta">2026</span>
+        </div>
+        <ul>
+          <li>Built the permission model and 69-tool AI layer in Prism; the Electron shell and 56-tool MCP server in Thoryn Browser.</li>
+          <li>Built VidTrack's encrypted HLS pipeline, viewer analytics, and Docker/Caddy deployment.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="row">
+          <h3 class="item-title">Client Web &amp; Automation Builds <span>— Freelance</span></h3>
+          <span class="item-meta">Selected projects</span>
+        </div>
+        <p>Built web presences and internal tools for Trust, Evergrow Marketing, CHS Education, Enosis, TIC Innovative, WANAAN, and MZ Media.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span>04</span><h2>How I Work</h2></div>
+      <div class="pattern-grid">
+        <div class="pattern"><strong>Scope before code</strong> — agree on one measurable outcome, the data shape, and the failure modes.</div>
+        <div class="pattern"><strong>Thin vertical slice</strong> — working software on real data early, then widen the scope.</div>
+        <div class="pattern"><strong>Harden the edges</strong> — permissions, retries, approval gates, cost tracking, and logs.</div>
+        <div class="pattern"><strong>Hand off cleanly</strong> — docs, walkthroughs, and a codebase the team can own.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span>05</span><h2>Toolkit</h2></div>
+      <dl class="skills">
+        <dt>Automation &amp; no-code</dt>
+        <dd>n8n · Make · Zapier · Pipedream · Vapi · Twilio · Retell AI · ElevenLabs · Airtable · Retool · GoHighLevel</dd>
+        <dt>Custom automation</dt>
+        <dd>Webhooks · schedules · CRM sync · Telegram bots · email/SMTP · PDF generation · OCR</dd>
+        <dt>AI features</dt>
+        <dd>Tool calling · MCP · agent loops · memory · prompt caching · approval gates · structured outputs</dd>
+        <dt>Frontend</dt>
+        <dd>React · Next.js · Astro · Vite · Tailwind · TypeScript · responsive UI · design systems</dd>
+        <dt>Engineering</dt>
+        <dd>Node.js · Express 5 · PostgreSQL · SQLite · MySQL · Electron · Docker · Caddy · GitHub Actions · Python</dd>
+      </dl>
+    </section>
+
+    <section>
+      <div class="sec-head"><span>06</span><h2>Beyond the Code</h2></div>
+      <div class="lead">
+        <span>Hackathon champion</span>
+        <span>Hackathon mentor</span>
+        <span>Competitive debater</span>
+        <span>Youth tech event organiser</span>
+        <span>English fluent · Bangla native</span>
+        <span>Async-first communication</span>
+        <span>Documentation &amp; walkthroughs</span>
+        <span>Client discovery &amp; scoping</span>
+      </div>
+    </section>
+
+    <div class="foot">
+      <span>References and project walkthroughs available on request.</span>
+      <span>portfolio.tasinmid.com</span>
+    </div>
+    <a class="download" href="assets/tahmid-hasan-resume.pdf" download aria-label="Download résumé as PDF">Download PDF ↓</a>
+  </main>
+</body>
+</html>
